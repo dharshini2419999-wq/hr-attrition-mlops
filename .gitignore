@@ -1,0 +1,12 @@
+# raw data never goes to Git
+data/
+*.csv
+# trained pipelines and reports in artifacts/ ARE committed so a fresh clone can run predict.py and Docker
+!artifacts/*.csv
+# scored outputs contain every Employee ID, so they stay local
+artifacts/predictions.csv
+artifacts/*_predictions.csv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/

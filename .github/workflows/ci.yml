@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Generate synthetic data
+        run: python -m tests.make_synthetic --output-dir data
+
+      - name: Train (fast settings)
+        run: python -m src.train --train data/train.csv --test data/test.csv --trials 2 --folds 2 --precision-floor 0.5
+
+      - name: Build image
+        run: docker build -t hr-attrition-batch .
+
+      - name: Run container
+        run: |
+          docker run --rm \
+            -v "$PWD/data:/app/data:ro" \
+            -v "$PWD/artifacts:/app/artifacts" \
+            hr-attrition-batch \
+            --input /app/data/test.csv --output /app/artifacts/predictions.csv --model /app/artifacts/model.joblib
+
+      - name: Verify output
+        run: |
+          test "$(wc -l < artifacts/predictions.csv)" -eq 201
+          test "$(head -n1 artifacts/predictions.csv | tr -d '\r')" = "Employee ID,attrition_probability,high_risk_flag"
