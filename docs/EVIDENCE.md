@@ -8,7 +8,7 @@ This is an assessment prototype, not an employee decision system. Scores are ass
 
 ## 1. Quick-start runbook
 
-- **Needs:** Python 3.14; Docker (optional, for the container). Put `train.csv` and `test.csv` in `data/` (never committed). No real data? `python -m tests.make_synthetic --output-dir data` writes synthetic files; train with `--trials 2 --folds 2 --precision-floor 0.5`, as CI does.
+- **Needs:** Python 3.14 (what the Docker image, CI and development use); the pinned packages themselves require Python 3.11 or newer, but only 3.14 has been tested, so create the virtual environment with 3.14. Docker is optional, for the container. Put `train.csv` and `test.csv` in `data/` (never committed). No real data? `python -m tests.make_synthetic --output-dir data` writes synthetic files; train with `--trials 2 --folds 2 --precision-floor 0.5`, as CI does.
 
 PowerShell (Windows):
 

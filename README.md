@@ -4,7 +4,7 @@ This is an assessment prototype, not an employee decision system. Scores are ass
 
 ## 1. Quick-start runbook
 
-- **Needs:** Python 3.14; Docker (optional, for the container). Put `train.csv` and `test.csv` in `data/` (never committed). No real data? `python -m tests.make_synthetic --output-dir data` writes synthetic files; train with `--trials 2 --folds 2 --precision-floor 0.5`, as CI does.
+- **Needs:** Python 3.14 (what the Docker image, CI and development use); the pinned packages themselves require Python 3.11 or newer, but only 3.14 has been tested, so create the virtual environment with 3.14. Docker is optional, for the container. Put `train.csv` and `test.csv` in `data/` (never committed). No real data? `python -m tests.make_synthetic --output-dir data` writes synthetic files; train with `--trials 2 --folds 2 --precision-floor 0.5`, as CI does.
 
 PowerShell (Windows):
 
@@ -32,6 +32,7 @@ docker build -t hr-attrition-batch .
 docker run --rm -v "$PWD/data:/app/data:ro" -v "$PWD/artifacts:/app/artifacts" hr-attrition-batch --input /app/data/test.csv --output /app/artifacts/docker_predictions.csv
 ```
 
+- **Quick demo, no training needed:** the repository ships the trained pipeline (`artifacts/model.joblib`). Once `test.csv` (or any file with the scoring-contract columns) is in `data/`, run the `predict.py` or `docker run` command above.
 - **Order matters:** `train` writes the model to `artifacts/`; `explain_and_monitor` and `predict` read it; the container mounts `artifacts/` and `data/` (nothing private is baked into the image).
 - **Runtime:** training takes about 3 minutes (15 trials, 3-fold CV; `runtime_seconds` in `metrics.json`). Tunable flags: `--trials`, `--folds`, `--threads`, `--precision-floor`, `--floor-confidence-z`, `--exclude-features Gender "Marital Status"`.
 - **Outputs in `artifacts/`:** `model.joblib` and `baseline_model.joblib` (full pipeline + threshold), `metrics.json`, `test_metrics_comparison.csv`, `global_top10.csv`, `global_shap.csv`, `local_shap.json`, `drift_baseline.csv`, `drift_simulated.csv`, `drift_summary.json`, `predictions.csv`.
@@ -76,40 +77,28 @@ docker run --rm -v "$PWD/data:/app/data:ro" -v "$PWD/artifacts:/app/artifacts" h
 ## 3. Production GCP MLOps and cross-cloud architecture (proposed design, not deployed)
 
 **Build and release**
-- **CI/CD:** GitHub Actions (or Cloud Build) runs unit tests, the synthetic-data train and score smoke test, and the Docker build on every push. GitHub authenticates to GCP with Workload Identity Federation, so there are no service-account keys in the repository.
-- **Artifact Registry:** images are tagged with the commit SHA, vulnerability-scanned, and deployed by digest. Promotion to production needs a reviewer's approval.
-- **Model lineage:** each trained model (`model.joblib`, `metrics.json`, threshold) is stored in GCS and registered in the Vertex AI Model Registry with an alias (`champion`, `challenger`), so a rollback is an alias change.
+- **CI/CD:** GitHub Actions (or Cloud Build) runs tests, the synthetic train-and-score smoke test and the Docker build on every push; Workload Identity Federation means no service-account keys in the repo.
+- **Artifact Registry:** images tagged by commit SHA, scanned, deployed by digest, promoted on reviewer approval.
+- **Lineage:** models, `metrics.json` and thresholds go to GCS and the Vertex AI Model Registry with `champion`/`challenger` aliases; rollback is an alias change.
 
 **Monthly batch run**
-- **Trigger:** Cloud Scheduler starts a Cloud Run Job on a monthly schedule. The job is the container in this repository, configured through `BATCH_INPUT`, `BATCH_OUTPUT` and `MODEL_PATH`.
-- **Storage:** HR extracts arrive in a GCS bucket with a monthly prefix (CMEK, uniform access, object lifecycle). The job reads from and writes to GCS through a volume mount, and it exits non-zero on bad input so the scheduler shows a failed run.
-- **Order:** validate the batch, run the drift check, score, compute SHAP drivers, then load to BigQuery. A critical drift alert stops the job before scoring.
-- **Training:** a Vertex AI custom job or pipeline retrains only on approval, never automatically.
-- **Secrets and identity:** a dedicated least-privilege service account per job. Secret Manager holds the pseudonymisation key and any Fabric credentials, injected at run time.
+- **Trigger:** Cloud Scheduler starts a Cloud Run Job (this container, configured by `BATCH_INPUT`, `BATCH_OUTPUT`, `MODEL_PATH`) that reads and writes a monthly GCS prefix (CMEK, lifecycle rules) and exits non-zero on bad input.
+- **Order:** validate, drift check, score, SHAP drivers, load to BigQuery; a critical drift alert stops the job before scoring.
+- **Training:** a Vertex AI job, only on approval. A least-privilege service account per job; Secret Manager holds the pseudonymisation key and Fabric credentials.
 
-**BigQuery (partitioned and clustered, behind guardrails)**
-- **`predictions`:** partitioned by `score_month`, clustered by `employee_key` and `high_risk_flag`; columns for `model_version`, `attrition_probability`, `high_risk_flag` and `threshold`.
-- **`shap_drivers`:** the top 3 drivers for each high-risk employee only, partitioned by `score_month`, clustered by `employee_key` and `feature`. This is bounded in size. It stores bucketed values, not raw income.
-- **`drift_reports` and `outcomes`:** monthly drift results, and the actual exits that arrive later.
-- **Cost guardrails:** partition filters are required, queries have a maximum bytes billed, tables carry expiry, there are budget alerts, and Power BI reads small materialised aggregates rather than raw tables.
-- **HR PII guardrails:**
-  - `employee_key` is a keyed hash, with the mapping in a separate restricted dataset.
-  - Policy tags provide column-level security on scores and drivers.
-  - Row-level access follows each HR partner's scope.
-  - Fabric sees only authorised views with small groups suppressed.
-  - Gender and Marital Status are never shown as employee-level drivers.
-  - Add audit logs, a DLP scan, and VPC Service Controls around the datasets.
+**BigQuery (partitioned and clustered, with guardrails)**
+- **Tables:** `predictions` (partitioned by `score_month`, clustered by `employee_key`, `high_risk_flag`); `shap_drivers` (top 3 per high-risk employee, bucketed values, same keys); `drift_reports`; `outcomes`.
+- **Cost:** required partition filters, maximum bytes billed, table expiry, budget alerts, Power BI reads small materialised aggregates.
+- **HR PII:** keyed-hash `employee_key` with the mapping in a restricted dataset; policy tags and row-level security; small groups suppressed; Gender and Marital Status never shown as employee-level drivers; audit logs, DLP scan, VPC Service Controls.
 
 **Microsoft Fabric / Power BI**
-- Use the BigQuery connector with a service principal. Import aggregated authorised views on a refresh schedule, with Power BI row-level security on top.
-- This keeps cross-cloud egress and BigQuery scan costs low. Check data residency before connecting.
+- BigQuery connector with a service principal, importing aggregated authorised views on a schedule, with Power BI row-level security. Check data residency and egress cost first.
 
 **Concept drift once outcomes arrive (60–90 days)**
-- **Two separate monitors:** input drift is label-free and runs every month. Concept drift is delayed and needs labels.
-- **Label join:** join matured voluntary exits to each month's stored prediction snapshot. Evaluate only cohorts whose horizon has fully elapsed, and treat open cases as censored.
-- **What to measure:** PR-AUC, precision and recall at the threshold, calibration, and segment disparities, each against the training baseline with a confidence interval.
-- **Triggers:** precision or PR-AUC below the agreed floor for two consecutive cohorts, or a calibration shift.
-- **Response, in order:** check the data and pipeline, recalibrate or re-threshold, train a challenger on a rolling window, shadow-score it for one or two cycles, evaluate it on a temporal holdout, and promote by alias only with human approval.
+- **Separate monitors:** input drift is label-free and monthly; concept drift waits for labels.
+- **Evaluate:** join matured voluntary exits to each month's stored snapshot (open cases censored); track PR-AUC, precision and recall at the threshold, calibration and segment gaps with confidence intervals.
+- **Trigger:** precision or PR-AUC below the agreed floor for two consecutive cohorts, or a calibration shift.
+- **Response:** data check, re-threshold or recalibrate, rolling-window challenger, shadow scoring, temporal holdout, then human-approved promotion by alias.
 
 ## 4. Future enhancements and V2 roadmap
 

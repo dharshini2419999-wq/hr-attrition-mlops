@@ -1,0 +1,25 @@
+{
+  "baseline_check": {
+    "status": "ok",
+    "counts": {
+      "ok": 22,
+      "warning": 0,
+      "critical": 0
+    },
+    "critical_features": [],
+    "warning_features": []
+  },
+  "simulated_check": {
+    "status": "critical",
+    "counts": {
+      "ok": 20,
+      "warning": 0,
+      "critical": 2
+    },
+    "critical_features": [
+      "Work-Life Balance",
+      "Monthly Income"
+    ],
+    "warning_features": []
+  }
+}

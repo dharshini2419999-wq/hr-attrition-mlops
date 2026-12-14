@@ -1,0 +1,23 @@
+feature,type,test,effect_name,effect_size,p_value,psi,psi_level,alert
+Years at Company,numeric,KS + PSI,ks_statistic,0.00925117752025828,0.2578163191467332,0.0014937916284831635,ok,ok
+Age,numeric,KS + PSI,ks_statistic,0.012064697004606495,0.06172600356579194,0.0013999094324899622,ok,ok
+Distance from Home,numeric,KS + PSI,ks_statistic,0.0077124271770752095,0.4751619668779139,0.0010875456606823904,ok,ok
+Company Tenure,numeric,KS + PSI,ks_statistic,0.005241626729062365,0.8969691694918677,0.000964724947859179,ok,ok
+Monthly Income,numeric,KS + PSI,ks_statistic,0.008081916176188142,0.41534508460227026,0.0007018594438197125,ok,ok
+Job Satisfaction,categorical_or_ordinal,chi-square + PSI,cramers_v,0.009311780356923937,0.09126682305660627,0.0005357032179669234,ok,ok
+Number of Dependents,numeric,KS + PSI,ks_statistic,0.007300661636544303,0.5464245296559578,0.00042418745059103873,ok,ok
+Employee Recognition,categorical_or_ordinal,chi-square + PSI,cramers_v,0.007641790533279428,0.22602338059959562,0.00036510216226670253,ok,ok
+Company Reputation,categorical_or_ordinal,chi-square + PSI,cramers_v,0.006998598637824162,0.3019525498529004,0.0003075304982634084,ok,ok
+Performance Rating,categorical_or_ordinal,chi-square + PSI,cramers_v,0.006972280454961914,0.30533646197219905,0.00030135267059434,ok,ok
+Education Level,categorical_or_ordinal,chi-square + PSI,cramers_v,0.005781559495665727,0.6463910966409606,0.00021190039684704036,ok,ok
+Job Role,categorical_or_ordinal,chi-square + PSI,cramers_v,0.005335252492931596,0.7135925526660645,0.00017810973322291036,ok,ok
+Gender,categorical_or_ordinal,chi-square + PSI,cramers_v,0.005253845318593466,0.15157185029039008,0.00017460748885121183,ok,ok
+Job Level,categorical_or_ordinal,chi-square + PSI,cramers_v,0.00466815926227833,0.44409381703621764,0.00013561386888747583,ok,ok
+Company Size,categorical_or_ordinal,chi-square + PSI,cramers_v,0.0037532833449204724,0.5917140858110147,8.825719035906885e-05,ok,ok
+Work-Life Balance,categorical_or_ordinal,chi-square + PSI,cramers_v,0.002527581018464275,0.924143972892043,3.985083210580457e-05,ok,ok
+Marital Status,categorical_or_ordinal,chi-square + PSI,cramers_v,0.00241808149548514,0.804286843581061,3.658597453174778e-05,ok,ok
+Number of Promotions,numeric,KS + PSI,ks_statistic,0.0017197888042276288,0.9999999999999855,2.5172288014909186e-05,ok,ok
+Innovation Opportunities,categorical_or_ordinal,chi-square + PSI,cramers_v,0.0017616394782979424,0.630639069952363,2.046114679274379e-05,ok,ok
+Overtime,categorical_or_ordinal,chi-square + PSI,cramers_v,0.0015861810642918029,0.6650602751483441,1.6427083521258235e-05,ok,ok
+Leadership Opportunities,categorical_or_ordinal,chi-square + PSI,cramers_v,0.0006030191897508742,0.8692667043739042,2.889917945898039e-06,ok,ok
+Remote Work,categorical_or_ordinal,chi-square + PSI,cramers_v,1.5057415311077622e-05,0.9967208477979186,2.0865070548628022e-08,ok,ok

@@ -1,0 +1,605 @@
+{
+  "seed": 42,
+  "train_rows": 59598,
+  "test_rows": 14900,
+  "train_positive_rate": 0.475485754555522,
+  "folds": 3,
+  "search_trials": 15,
+  "best_cv_average_precision": 0.8418804937610312,
+  "baseline_cv_average_precision": 0.8168447188272264,
+  "best_params": {
+    "model__subsample": 0.8,
+    "model__reg_lambda": 5,
+    "model__n_estimators": 220,
+    "model__min_child_weight": 15,
+    "model__max_depth": 2,
+    "model__learning_rate": 0.1,
+    "model__colsample_bytree": 1.0,
+    "model__balance_classes": false
+  },
+  "baseline_test": {
+    "pr_auc_average_precision": 0.8182225081300145,
+    "roc_auc": 0.8324373096073843,
+    "precision": 0.655094824815172,
+    "recall": 0.8694539249146758,
+    "f1": 0.7472043996333639,
+    "threshold": 0.3596053987542114,
+    "flagged_fraction": 0.6263758389261745
+  },
+  "tuned_test": {
+    "pr_auc_average_precision": 0.8425881731331021,
+    "roc_auc": 0.8533355199384844,
+    "precision": 0.6506710044733631,
+    "recall": 0.9101251422070534,
+    "f1": 0.7588332938107659,
+    "threshold": 0.3107091188430786,
+    "flagged_fraction": 0.6601342281879194
+  },
+  "baseline_raw_inputs_only": {
+    "threshold_selection": {
+      "precision_floor": 0.65,
+      "floor_met": true,
+      "confidence_z": 3.0,
+      "oof_precision": 0.6574251029581977,
+      "oof_precision_lower_bound": 0.6500013018469906,
+      "oof_flagged": 37151,
+      "oof_recall": 0.8618815724468911
+    },
+    "test": {
+      "pr_auc_average_precision": 0.8167355229347355,
+      "roc_auc": 0.8311916061834836,
+      "precision": 0.653552617435236,
+      "recall": 0.8646188850967008,
+      "f1": 0.7444138353229263,
+      "threshold": 0.36024428934011193,
+      "flagged_fraction": 0.6243624161073825
+    }
+  },
+  "tuned_minus_baseline_test_average_precision": {
+    "resamples": 1000,
+    "mean_gain": 0.0243498504627889,
+    "ci95_low": 0.020636338274807466,
+    "ci95_high": 0.028282137509920167,
+    "share_of_resamples_b_better": 1.0
+  },
+  "threshold_cost_analysis": {
+    "definition": "Net benefit per 1,000 employees in outreach-conversation units: V x leavers reached - people flagged.",
+    "tuned": [
+      {
+        "leaver_value_in_outreach_units": 1.0,
+        "breakeven_marginal_precision": 1.0,
+        "cost_optimal_threshold_oof": 0.9208674430847168,
+        "cost_optimal_flagged_share": 0.05020302694721299,
+        "cost_optimal_precision": 1.0,
+        "cost_optimal_recall": 0.10558260992307149,
+        "net_benefit_per_1000_at_optimum_oof": 0.0,
+        "net_benefit_per_1000_at_chosen_threshold_oof": -224.31960804053827,
+        "net_benefit_per_1000_at_chosen_threshold_test": -230.60402684563758,
+        "chosen_threshold_share_of_optimal_net_benefit": null
+      },
+      {
+        "leaver_value_in_outreach_units": 1.5384615384615383,
+        "breakeven_marginal_precision": 0.65,
+        "cost_optimal_threshold_oof": 0.6529773473739624,
+        "cost_optimal_flagged_share": 0.32400416121346354,
+        "cost_optimal_precision": 0.8266701191092698,
+        "cost_optimal_recall": 0.5633072199872962,
+        "net_benefit_per_1000_at_optimum_oof": 88.06439038997173,
+        "net_benefit_per_1000_at_chosen_threshold_oof": 7.298902647739857,
+        "net_benefit_per_1000_at_chosen_threshold_test": 0.6814661848218613,
+        "chosen_threshold_share_of_optimal_net_benefit": 0.08288143045581128
+      },
+      {
+        "leaver_value_in_outreach_units": 2.0,
+        "breakeven_marginal_precision": 0.5,
+        "cost_optimal_threshold_oof": 0.48587384819984436,
+        "cost_optimal_flagged_share": 0.4866438471089634,
+        "cost_optimal_precision": 0.7404751232631107,
+        "cost_optimal_recall": 0.7578516479638647,
+        "net_benefit_per_1000_at_optimum_oof": 234.05147823752475,
+        "net_benefit_per_1000_at_chosen_threshold_oof": 205.82905466626397,
+        "net_benefit_per_1000_at_chosen_threshold_test": 198.92617449664428,
+        "chosen_threshold_share_of_optimal_net_benefit": 0.8794178794178794
+      },
+      {
+        "leaver_value_in_outreach_units": 3.0,
+        "breakeven_marginal_precision": 0.3333333333333333,
+        "cost_optimal_threshold_oof": 0.3180253207683563,
+        "cost_optimal_flagged_share": 0.6475552870901709,
+        "cost_optimal_precision": 0.6610266110434535,
+        "cost_optimal_recall": 0.9002399604770979,
+        "net_benefit_per_1000_at_optimum_oof": 636.5985435752877,
+        "net_benefit_per_1000_at_chosen_threshold_oof": 635.9777173730662,
+        "net_benefit_per_1000_at_chosen_threshold_test": 628.4563758389262,
+        "chosen_threshold_share_of_optimal_net_benefit": 0.9990247759620453
+      },
+      {
+        "leaver_value_in_outreach_units": 5.0,
+        "breakeven_marginal_precision": 0.2,
+        "cost_optimal_threshold_oof": 0.19112655520439148,
+        "cost_optimal_flagged_share": 0.7769052652773583,
+        "cost_optimal_precision": 0.5948987084791154,
+        "cost_optimal_recall": 0.9720163737737314,
+        "net_benefit_per_1000_at_optimum_oof": 1533.994429343267,
+        "net_benefit_per_1000_at_chosen_threshold_oof": 1496.2750427866706,
+        "net_benefit_per_1000_at_chosen_threshold_test": 1487.5167785234898,
+        "chosen_threshold_share_of_optimal_net_benefit": 0.9754110016079102
+      },
+      {
+        "leaver_value_in_outreach_units": 10.0,
+        "breakeven_marginal_precision": 0.1,
+        "cost_optimal_threshold_oof": 0.14232589304447174,
+        "cost_optimal_flagged_share": 0.8306654585724353,
+        "cost_optimal_precision": 0.5664565911202682,
+        "cost_optimal_recall": 0.9895899498906062,
+        "net_benefit_per_1000_at_optimum_oof": 3874.693781670526,
+        "net_benefit_per_1000_at_chosen_threshold_oof": 3647.018356320682,
+        "net_benefit_per_1000_at_chosen_threshold_test": 3635.1677852348994,
+        "chosen_threshold_share_of_optimal_net_benefit": 0.9412404080996345
+      }
+    ],
+    "baseline": [
+      {
+        "leaver_value_in_outreach_units": 1.0,
+        "breakeven_marginal_precision": 1.0,
+        "cost_optimal_threshold_oof": 0.9720967628554664,
+        "cost_optimal_flagged_share": 0.010352696399208028,
+        "cost_optimal_precision": 1.0,
+        "cost_optimal_recall": 0.02177288446608794,
+        "net_benefit_per_1000_at_optimum_oof": 0.0,
+        "net_benefit_per_1000_at_chosen_threshold_oof": -214.3528306319004,
+        "net_benefit_per_1000_at_chosen_threshold_test": -216.04026845637583,
+        "chosen_threshold_share_of_optimal_net_benefit": null
+      },
+      {
+        "leaver_value_in_outreach_units": 1.5384615384615383,
+        "breakeven_marginal_precision": 0.65,
+        "cost_optimal_threshold_oof": 0.7091316889856344,
+        "cost_optimal_flagged_share": 0.29158696600557066,
+        "cost_optimal_precision": 0.8230521348831856,
+        "cost_optimal_recall": 0.5047286329310466,
+        "net_benefit_per_1000_at_optimum_oof": 77.63037995596132,
+        "net_benefit_per_1000_at_chosen_threshold_oof": 7.137565277100067,
+        "net_benefit_per_1000_at_chosen_threshold_test": 4.909654104284949,
+        "chosen_threshold_share_of_optimal_net_benefit": 0.09194293884880007
+      },
+      {
+        "leaver_value_in_outreach_units": 2.0,
+        "breakeven_marginal_precision": 0.5,
+        "cost_optimal_threshold_oof": 0.4886407473101545,
+        "cost_optimal_flagged_share": 0.5028524447129098,
+        "cost_optimal_precision": 0.7157395975841703,
+        "cost_optimal_recall": 0.7569341520220199,
+        "net_benefit_per_1000_at_optimum_oof": 216.97036813315884,
+        "net_benefit_per_1000_at_chosen_threshold_oof": 196.9864760562435,
+        "net_benefit_per_1000_at_chosen_threshold_test": 194.29530201342283,
+        "chosen_threshold_share_of_optimal_net_benefit": 0.9078957543886783
+      },
+      {
+        "leaver_value_in_outreach_units": 3.0,
+        "breakeven_marginal_precision": 0.3333333333333333,
+        "cost_optimal_threshold_oof": 0.31751421228751453,
+        "cost_optimal_flagged_share": 0.665408235175677,
+        "cost_optimal_precision": 0.6393070580225433,
+        "cost_optimal_recall": 0.8946644082151175,
+        "net_benefit_per_1000_at_optimum_oof": 610.792308466727,
+        "net_benefit_per_1000_at_chosen_threshold_oof": 608.3257827443874,
+        "net_benefit_per_1000_at_chosen_threshold_test": 604.6308724832214,
+        "chosen_threshold_share_of_optimal_net_benefit": 0.9959617603428385
+      },
+      {
+        "leaver_value_in_outreach_units": 5.0,
+        "breakeven_marginal_precision": 0.2,
+        "cost_optimal_threshold_oof": 0.19600113731004848,
+        "cost_optimal_flagged_share": 0.7875599852344038,
+        "cost_optimal_precision": 0.5816520016191917,
+        "cost_optimal_recall": 0.9634060272425718,
+        "net_benefit_per_1000_at_optimum_oof": 1502.8692237994567,
+        "net_benefit_per_1000_at_chosen_threshold_oof": 1431.004396120675,
+        "net_benefit_per_1000_at_chosen_threshold_test": 1425.3020134228186,
+        "chosen_threshold_share_of_optimal_net_benefit": 0.9521815827081097
+      },
+      {
+        "leaver_value_in_outreach_units": 10.0,
+        "breakeven_marginal_precision": 0.1,
+        "cost_optimal_threshold_oof": 0.11011364511930823,
+        "cost_optimal_flagged_share": 0.8817577771066143,
+        "cost_optimal_precision": 0.5349279747293105,
+        "cost_optimal_recall": 0.9919895546615851,
+        "net_benefit_per_1000_at_optimum_oof": 3835.011241987985,
+        "net_benefit_per_1000_at_chosen_threshold_oof": 3487.700929561395,
+        "net_benefit_per_1000_at_chosen_threshold_test": 3476.979865771812,
+        "chosen_threshold_share_of_optimal_net_benefit": 0.909436950634191
+      }
+    ]
+  },
+  "runtime_seconds": {
+    "baseline_and_raw_baseline": 6.0,
+    "hyperparameter_search": 56.4,
+    "total": 120.5
+  },
+  "baseline_threshold_selection": {
+    "precision_floor": 0.65,
+    "floor_met": true,
+    "confidence_z": 3.0,
+    "oof_precision": 0.6574148565299007,
+    "oof_precision_lower_bound": 0.6500049222864464,
+    "oof_flagged": 37290,
+    "oof_recall": 0.8650928082433481
+  },
+  "tuned_threshold_selection": {
+    "precision_floor": 0.65,
+    "floor_met": true,
+    "confidence_z": 3.0,
+    "oof_precision": 0.6572490706319702,
+    "oof_precision_lower_bound": 0.6500038651457595,
+    "oof_flagged": 39005,
+    "oof_recall": 0.9046509986590444
+  },
+  "all_features_cv_average_precision": 0.8418804937610312,
+  "feature_ablations": {
+    "promotion_stagnation": {
+      "without_feature_cv_ap": 0.841958991896473,
+      "delta_ap_with_feature": -7.849813544180684e-05,
+      "fold_delta_ap": [
+        -3.551606083518344e-05,
+        -9.783753189773758e-05,
+        -0.00010214081359261051
+      ],
+      "mean_delta_ap": -7.849813544184385e-05,
+      "std_delta_ap": 3.72857025072044e-05,
+      "verdict": "no reliable improvement"
+    },
+    "income_per_level": {
+      "without_feature_cv_ap": 0.8419208750203131,
+      "delta_ap_with_feature": -4.038125928185199e-05,
+      "fold_delta_ap": [
+        -0.0001140145850223595,
+        -2.455434892401076e-05,
+        1.742515610048123e-05
+      ],
+      "mean_delta_ap": -4.038125928196301e-05,
+      "std_delta_ap": 6.713396834106293e-05,
+      "verdict": "no reliable improvement"
+    },
+    "overtime_low_satisfaction": {
+      "without_feature_cv_ap": 0.8419284755165449,
+      "delta_ap_with_feature": -4.798175551368189e-05,
+      "fold_delta_ap": [
+        -3.758845193657656e-05,
+        0.0,
+        -0.00010635681460413604
+      ],
+      "mean_delta_ap": -4.798175551357087e-05,
+      "std_delta_ap": 5.3934762191163064e-05,
+      "verdict": "no reliable improvement"
+    },
+    "early_tenure": {
+      "without_feature_cv_ap": 0.8418804937610312,
+      "delta_ap_with_feature": 0.0,
+      "fold_delta_ap": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_delta_ap": 0.0,
+      "std_delta_ap": 0.0,
+      "verdict": "no reliable improvement"
+    },
+    "pay_vs_peer_median": {
+      "without_feature_cv_ap": 0.8419098189584583,
+      "delta_ap_with_feature": -2.9325197427043648e-05,
+      "fold_delta_ap": [
+        -0.00010361735935882077,
+        1.7704038011712164e-05,
+        -2.0622709339113143e-06
+      ],
+      "mean_delta_ap": -2.932519742700664e-05,
+      "std_delta_ap": 6.50935537185567e-05,
+      "verdict": "no reliable improvement"
+    }
+  },
+  "feature_evaluation": {
+    "promotion_stagnation": {
+      "hypothesis": "Many years per promotion signals blocked progression and raises attrition.",
+      "expected_direction": "higher_risk_when_high",
+      "attrition_rate_by_band": {
+        "Q1": 0.49651006711409396,
+        "Q2": 0.48117323310289284,
+        "Q3": 0.4662729042217599,
+        "Q4": 0.45798657718120805
+      },
+      "high_minus_low_gap": -0.0385234899328859,
+      "data_check": "opposite",
+      "univariate_roc_auc": 0.48127081315770187,
+      "spearman_with_inputs": {
+        "Number of Promotions": -0.49961911130011316,
+        "Years at Company": 0.845316700686462
+      },
+      "ablation": {
+        "without_feature_cv_ap": 0.841958991896473,
+        "delta_ap_with_feature": -7.849813544180684e-05,
+        "fold_delta_ap": [
+          -3.551606083518344e-05,
+          -9.783753189773758e-05,
+          -0.00010214081359261051
+        ],
+        "mean_delta_ap": -7.849813544184385e-05,
+        "std_delta_ap": 3.72857025072044e-05,
+        "verdict": "no reliable improvement"
+      }
+    },
+    "income_per_level": {
+      "hypothesis": "Low monthly income for the job level signals pay dissatisfaction and raises attrition.",
+      "expected_direction": "higher_risk_when_low",
+      "attrition_rate_by_band": {
+        "Q1": 0.3194630872483222,
+        "Q2": 0.41378616014497616,
+        "Q3": 0.5441304785556078,
+        "Q4": 0.6245637583892617
+      },
+      "high_minus_low_gap": 0.30510067114093953,
+      "data_check": "opposite",
+      "univariate_roc_auc": 0.6389331070772717,
+      "spearman_with_inputs": {
+        "Monthly Income": 0.5594403458235753,
+        "Job Level": -0.8170813336331334
+      },
+      "ablation": {
+        "without_feature_cv_ap": 0.8419208750203131,
+        "delta_ap_with_feature": -4.038125928185199e-05,
+        "fold_delta_ap": [
+          -0.0001140145850223595,
+          -2.455434892401076e-05,
+          1.742515610048123e-05
+        ],
+        "mean_delta_ap": -4.038125928196301e-05,
+        "std_delta_ap": 6.713396834106293e-05,
+        "verdict": "no reliable improvement"
+      }
+    },
+    "overtime_low_satisfaction": {
+      "hypothesis": "Overtime combined with low or medium satisfaction signals strain and raises attrition.",
+      "expected_direction": "higher_risk_when_high",
+      "attrition_rate_by_band": {
+        "0": 0.47069317970637425,
+        "1": 0.5200414651002073,
+        "share_with_flag": 0.09711735293130642
+      },
+      "high_minus_low_gap": 0.04934828539383307,
+      "data_check": "supported",
+      "univariate_roc_auc": 0.5086751185206168,
+      "spearman_with_inputs": {
+        "Job Satisfaction": -0.4301595842486446
+      },
+      "ablation": {
+        "without_feature_cv_ap": 0.8419284755165449,
+        "delta_ap_with_feature": -4.798175551368189e-05,
+        "fold_delta_ap": [
+          -3.758845193657656e-05,
+          0.0,
+          -0.00010635681460413604
+        ],
+        "mean_delta_ap": -4.798175551357087e-05,
+        "std_delta_ap": 5.3934762191163064e-05,
+        "verdict": "no reliable improvement"
+      }
+    },
+    "early_tenure": {
+      "hypothesis": "Two years or less at the company signals onboarding friction and raises attrition.",
+      "expected_direction": "higher_risk_when_high",
+      "attrition_rate_by_band": {
+        "0": 0.47041517432936186,
+        "1": 0.5324169060320065,
+        "share_with_flag": 0.08178126782777946
+      },
+      "high_minus_low_gap": 0.06200173170264467,
+      "data_check": "supported",
+      "univariate_roc_auc": 0.5093342410758855,
+      "spearman_with_inputs": {
+        "Years at Company": -0.4748744670793165
+      },
+      "ablation": {
+        "without_feature_cv_ap": 0.8418804937610312,
+        "delta_ap_with_feature": 0.0,
+        "fold_delta_ap": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_delta_ap": 0.0,
+        "std_delta_ap": 0.0,
+        "verdict": "no reliable improvement"
+      }
+    },
+    "pay_vs_peer_median": {
+      "hypothesis": "Pay below the median for the same role and level signals unfair pay and raises attrition.",
+      "expected_direction": "higher_risk_when_low",
+      "attrition_rate_by_band": {
+        "Q1": 0.48140939597315435,
+        "Q2": 0.473991543056581,
+        "Q3": 0.47546815222498157,
+        "Q4": 0.4710738255033557
+      },
+      "high_minus_low_gap": -0.01033557046979866,
+      "data_check": "inconclusive",
+      "univariate_roc_auc": 0.4962132814796181,
+      "spearman_with_inputs": {
+        "Monthly Income": 0.5085311777190297,
+        "Job Level": 0.002878773970573465
+      },
+      "ablation": {
+        "without_feature_cv_ap": 0.8419098189584583,
+        "delta_ap_with_feature": -2.9325197427043648e-05,
+        "fold_delta_ap": [
+          -0.00010361735935882077,
+          1.7704038011712164e-05,
+          -2.0622709339113143e-06
+        ],
+        "mean_delta_ap": -2.932519742700664e-05,
+        "std_delta_ap": 6.50935537185567e-05,
+        "verdict": "no reliable improvement"
+      }
+    }
+  },
+  "engineered_features_as_a_group": {
+    "raw_inputs_only_cv_ap": 0.8419572559888281,
+    "fold_delta_ap": [
+      -5.879028948296838e-05,
+      -0.0001300919736285655,
+      -4.140442027911195e-05
+    ],
+    "mean_delta_ap": -7.676222779688195e-05,
+    "std_delta_ap": 4.699588763761547e-05,
+    "verdict": "no reliable improvement"
+  },
+  "engineered_features_on_linear_baseline": {
+    "primary_cv": {
+      "folds": 3,
+      "raw_inputs_only_cv_ap": 0.8156583318336167,
+      "all_engineered": {
+        "fold_delta_ap": [
+          0.0010376450547228133,
+          0.0011643308825373122,
+          0.0013571850435689647
+        ],
+        "mean_delta_ap": 0.0011863869936096967,
+        "std_delta_ap": 0.0001609077535256697,
+        "verdict": "improves validation AP"
+      },
+      "add_one_to_raw_inputs": {
+        "promotion_stagnation": {
+          "fold_delta_ap": [
+            0.0006285099000535865,
+            0.0006481796001829299,
+            0.0005250261262744749
+          ],
+          "mean_delta_ap": 0.0006005718755036638,
+          "std_delta_ap": 6.615961340382962e-05,
+          "verdict": "small but consistent gain (below materiality threshold)"
+        },
+        "income_per_level": {
+          "fold_delta_ap": [
+            0.0004456036106587069,
+            0.0003559026432189416,
+            0.0006293823561438483
+          ],
+          "mean_delta_ap": 0.0004769628700071656,
+          "std_delta_ap": 0.0001394106907863786,
+          "verdict": "small but consistent gain (below materiality threshold)"
+        },
+        "overtime_low_satisfaction": {
+          "fold_delta_ap": [
+            0.00011249016692793656,
+            0.00010180890008548715,
+            6.228486525172716e-05
+          ],
+          "mean_delta_ap": 9.219464408838363e-05,
+          "std_delta_ap": 2.6447467135496727e-05,
+          "verdict": "small but consistent gain (below materiality threshold)"
+        },
+        "early_tenure": {
+          "fold_delta_ap": [
+            -0.00012567182554834577,
+            8.917077463088674e-05,
+            0.00011066394235381694
+          ],
+          "mean_delta_ap": 2.47209638121193e-05,
+          "std_delta_ap": 0.0001306865807319459,
+          "verdict": "no reliable improvement"
+        },
+        "pay_vs_peer_median": {
+          "fold_delta_ap": [
+            -2.4873930510094233e-05,
+            -2.8698704686691556e-05,
+            6.964154265376443e-06
+          ],
+          "mean_delta_ap": -1.5536160310469782e-05,
+          "std_delta_ap": 1.9579462234303578e-05,
+          "verdict": "no reliable improvement"
+        }
+      }
+    },
+    "confirmation_cv": {
+      "folds": 5,
+      "raw_inputs_only_cv_ap": 0.8157190508477701,
+      "all_engineered": {
+        "fold_delta_ap": [
+          0.0013998497767322426,
+          0.0010159064133922202,
+          0.0011310098798794632,
+          0.0011361907530630377,
+          0.0012636095169000772
+        ],
+        "mean_delta_ap": 0.0011893132679934083,
+        "std_delta_ap": 0.00014674533893305547,
+        "verdict": "improves validation AP"
+      },
+      "add_one_to_raw_inputs": {
+        "promotion_stagnation": {
+          "fold_delta_ap": [
+            0.0006560064387834963,
+            0.00021899165225347517,
+            0.0008592959900250996,
+            0.00032725567818514545,
+            0.0009507962200292486
+          ],
+          "mean_delta_ap": 0.000602469195855293,
+          "std_delta_ap": 0.00032130805355182033,
+          "verdict": "small but consistent gain (below materiality threshold)"
+        },
+        "income_per_level": {
+          "fold_delta_ap": [
+            0.0005165019911763657,
+            0.0007999050635396632,
+            0.0003577812566210037,
+            0.000564261711102021,
+            0.00028098355432060185
+          ],
+          "mean_delta_ap": 0.0005038867153519311,
+          "std_delta_ap": 0.00020153397482091992,
+          "verdict": "small but consistent gain (below materiality threshold)"
+        },
+        "overtime_low_satisfaction": {
+          "fold_delta_ap": [
+            5.79951818305835e-05,
+            8.666184279959577e-05,
+            -7.435362270735713e-05,
+            0.00015885951873084725,
+            0.00020638152911633956
+          ],
+          "mean_delta_ap": 8.710888995400179e-05,
+          "std_delta_ap": 0.00010757795548972296,
+          "verdict": "no reliable improvement"
+        },
+        "early_tenure": {
+          "fold_delta_ap": [
+            9.01695231231292e-05,
+            0.00010232307512836325,
+            4.2014912336130195e-05,
+            1.9932073222039826e-05,
+            -7.412935007000687e-05
+          ],
+          "mean_delta_ap": 3.606204674793112e-05,
+          "std_delta_ap": 7.027784051368974e-05,
+          "verdict": "no reliable improvement"
+        },
+        "pay_vs_peer_median": {
+          "fold_delta_ap": [
+            2.7189545415251537e-05,
+            -0.00010013911464290537,
+            6.317294414937003e-05,
+            6.525879806706936e-05,
+            -7.097429149394152e-05
+          ],
+          "mean_delta_ap": -3.0984237010311943e-06,
+          "std_delta_ap": 7.746933936229602e-05,
+          "verdict": "no reliable improvement"
+        }
+      }
+    }
+  },
+  "excluded_features": [],
+  "comparison_with_excluded_inputs": null,
+  "caveat": "Threshold and ablations reuse CV after hyperparameter selection; their estimates are exploratory, not nested-CV unbiased estimates."
+}

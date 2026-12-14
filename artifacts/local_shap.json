@@ -1,0 +1,74 @@
+[
+  {
+    "Employee ID": 63247,
+    "attrition_probability": 0.99184650182724,
+    "drivers": [
+      {
+        "feature": "Marital Status",
+        "employee_value": "Single",
+        "shap_log_odds": 1.043872594833374,
+        "risk_direction": "increases"
+      },
+      {
+        "feature": "Job Level",
+        "employee_value": "Entry",
+        "shap_log_odds": 0.7654539346694946,
+        "risk_direction": "increases"
+      },
+      {
+        "feature": "Work-Life Balance",
+        "employee_value": "Poor",
+        "shap_log_odds": 0.6522008776664734,
+        "risk_direction": "increases"
+      }
+    ]
+  },
+  {
+    "Employee ID": 11187,
+    "attrition_probability": 0.9893900752067566,
+    "drivers": [
+      {
+        "feature": "Marital Status",
+        "employee_value": "Single",
+        "shap_log_odds": 1.0380743741989136,
+        "risk_direction": "increases"
+      },
+      {
+        "feature": "Job Level",
+        "employee_value": "Entry",
+        "shap_log_odds": 0.7693736553192139,
+        "risk_direction": "increases"
+      },
+      {
+        "feature": "Work-Life Balance",
+        "employee_value": "Fair",
+        "shap_log_odds": 0.5474127531051636,
+        "risk_direction": "increases"
+      }
+    ]
+  },
+  {
+    "Employee ID": 59801,
+    "attrition_probability": 0.9888756275177002,
+    "drivers": [
+      {
+        "feature": "Marital Status",
+        "employee_value": "Single",
+        "shap_log_odds": 1.0553475618362427,
+        "risk_direction": "increases"
+      },
+      {
+        "feature": "Job Level",
+        "employee_value": "Entry",
+        "shap_log_odds": 0.755342960357666,
+        "risk_direction": "increases"
+      },
+      {
+        "feature": "Work-Life Balance",
+        "employee_value": "Fair",
+        "shap_log_odds": 0.5287563800811768,
+        "risk_direction": "increases"
+      }
+    ]
+  }
+]

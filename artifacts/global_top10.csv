@@ -1,0 +1,11 @@
+rank,feature,mean_abs_shap_log_odds,is_engineered
+1,Marital Status,0.73220646,False
+2,Job Level,0.67358714,False
+3,Work-Life Balance,0.5228586,False
+4,Remote Work,0.47327483,False
+5,Distance from Home,0.27640864,False
+6,Company Reputation,0.27437246,False
+7,Gender,0.26333064,False
+8,Number of Dependents,0.20200552,False
+9,Years at Company,0.17873539,False
+10,Number of Promotions,0.15631784,False
